@@ -1,0 +1,505 @@
+/* 《孔雀穿画》Gallery Player UI — Unobtrusive, tactile, museum-inspired */
+:root {
+  --bg: #0f1116;
+  --surface: rgba(16, 19, 26, 0.72);
+  --surface-strong: rgba(16, 19, 26, 0.9);
+  --border: rgba(255, 255, 255, 0.14);
+  --text: #f3f0e8;
+  --muted: rgba(243, 240, 232, 0.66);
+  --gold: #f0c869;
+  --gold-2: #e89c52;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.stage-wrap {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#stage {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Floating top-left station plaque (subtle, never blocks center art) */
+.station-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 15px 9px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  max-width: calc(100vw - 140px);
+}
+
+.beat-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
+  flex-shrink: 0;
+  transition: transform 0.08s ease-out;
+}
+
+.badge-main {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.badge-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.badge-num {
+  font-family: "Noto Sans Mono CJK SC", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.badge-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.badge-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Subtle top-right directory trigger */
+.dir-toggle {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.dir-toggle:hover {
+  background: var(--surface-strong);
+  border-color: rgba(240, 200, 105, 0.55);
+}
+
+/* Slim bottom transport bar */
+.player-bar {
+  position: relative;
+  z-index: 12;
+  height: 58px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(180deg, rgba(16, 19, 26, 0.94), rgba(11, 13, 18, 0.98));
+  border-top: 1px solid var(--border);
+}
+
+.ctrl-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  height: 34px;
+  min-width: 34px;
+  padding: 0 8px;
+  border-radius: 9px;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(240, 200, 105, 0.45);
+}
+
+.ctrl-btn:active {
+  transform: scale(0.95);
+}
+
+.ctrl-btn.primary {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-2));
+  border-color: transparent;
+  color: #1c1308;
+  font-weight: 800;
+}
+
+.ctrl-btn.primary:hover {
+  filter: brightness(1.08);
+}
+
+.ctrl-btn.pill {
+  font-family: "Noto Sans Mono CJK SC", monospace;
+  font-size: 12px;
+  padding: 0 10px;
+}
+
+.ctrl-btn.active {
+  border-color: rgba(240, 200, 105, 0.65);
+  color: var(--gold);
+  background: rgba(240, 200, 105, 0.14);
+}
+
+.scrub-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 28px;
+}
+
+.station-ticks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 10px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.station-ticks .tick {
+  position: absolute;
+  top: 1px;
+  width: 1px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+#scrub {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+  cursor: pointer;
+}
+
+#scrub::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid #161820;
+  box-shadow: 0 0 10px rgba(240, 200, 105, 0.65);
+  cursor: pointer;
+}
+
+.time-label {
+  font-family: "Noto Sans Mono CJK SC", monospace;
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 82px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.vol-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#vol-slider {
+  width: 68px;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  outline: none;
+  cursor: pointer;
+}
+
+#vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+/* Opening Hero Start Card */
+.start-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at center, rgba(16, 18, 25, 0.45), rgba(8, 9, 14, 0.82));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity 0.42s ease, visibility 0.42s ease;
+}
+
+.start-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.start-card {
+  max-width: 500px;
+  width: 100%;
+  padding: 36px 34px 30px;
+  border-radius: 22px;
+  text-align: center;
+  background: rgba(18, 21, 30, 0.88);
+  border: 1px solid rgba(240, 200, 105, 0.34);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+}
+
+.start-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.start-title {
+  margin: 0 0 10px;
+  font-family: "Noto Serif CJK SC", serif;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  background: linear-gradient(135deg, #fff6de, var(--gold), #e89c52);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.start-desc {
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.start-btn {
+  appearance: none;
+  border: none;
+  padding: 13px 38px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #1f1306;
+  background: linear-gradient(135deg, #ffe28c, var(--gold), var(--gold-2));
+  box-shadow: 0 10px 28px rgba(240, 200, 105, 0.38);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(240, 200, 105, 0.52);
+}
+
+.start-meta {
+  margin-top: 18px;
+  font-size: 12px;
+  color: rgba(243, 240, 232, 0.48);
+}
+
+/* Slide-over 24-Station Directory Drawer */
+.dir-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 58px;
+  width: min(390px, 92vw);
+  z-index: 40;
+  background: rgba(14, 17, 24, 0.94);
+  border-left: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transform: translateX(105%);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.dir-drawer.open {
+  transform: translateX(0);
+}
+
+.dir-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dir-header h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.dir-grid {
+  padding: 12px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.dir-card {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 9px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.dir-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(240, 200, 105, 0.45);
+}
+
+.dir-card.active {
+  border-color: var(--gold);
+  background: rgba(240, 200, 105, 0.14);
+}
+
+.dir-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.dir-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dir-title {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dir-sub {
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 720px) {
+  .vol-wrap, .time-label { display: none; }
+  .badge-desc-inline { display: none; }
+  .station-badge {
+    top: 10px;
+    left: 10px;
+    padding: 6px 11px 6px 9px;
+    gap: 8px;
+    max-width: calc(100vw - 122px);
+  }
+  .badge-top { gap: 5px; }
+  .badge-name { font-size: 13px; }
+  .badge-num { font-size: 10px; }
+  #badge-era { display: none; }
+  .dir-toggle {
+    top: 10px;
+    right: 10px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .player-bar { height: 52px; padding: 0 8px; gap: 6px; }
+  .ctrl-btn { height: 32px; min-width: 30px; padding: 0 6px; font-size: 13px; }
+  .ctrl-btn.primary { width: 34px; height: 34px; }
+  .ctrl-btn.pill { font-size: 11px; padding: 0 7px; }
+  .start-card { padding: 26px 20px 22px; }
+  .start-title { font-size: 32px; }
+  .dir-drawer { bottom: 52px; }
+}

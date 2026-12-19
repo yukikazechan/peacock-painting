@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>孔雀穿画 · Peacock Through Art History</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="stage-wrap">
+      <canvas id="stage" aria-label="孔雀穿画动画主舞台"></canvas>
+
+      <!-- Subtle floating station badge (top-left) -->
+      <div class="station-badge" aria-live="polite">
+        <span class="beat-dot" id="beat-dot"></span>
+        <div class="badge-main">
+          <div class="badge-top">
+            <span class="badge-num" id="badge-num">01 / 24</span>
+            <span class="badge-name" id="badge-name">撒哈拉岩画</span>
+            <span class="badge-sub" id="badge-era">原始洞穴艺术</span>
+          </div>
+          <div class="badge-sub badge-desc-inline" id="badge-desc">赭石岩壁、粗犷刻线、史前动物剪影与骨笛鼓点</div>
+        </div>
+      </div>
+
+      <!-- 24-station directory button (top-right) -->
+      <button class="dir-toggle" id="dir-toggle" type="button" title="打开 24 站画风目录">
+        <span>▦</span>
+        <span>24 站目录</span>
+      </button>
+    </div>
+
+    <!-- Slim bottom transport bar -->
+    <footer class="player-bar" role="region" aria-label="动画播放控制栏">
+      <button class="ctrl-btn" id="prev-btn" type="button" title="上一站 (←)">⏮</button>
+      <button class="ctrl-btn primary" id="play-btn" type="button" title="播放 / 暂停 (Space)">▶</button>
+      <button class="ctrl-btn" id="next-btn" type="button" title="下一站 (→)">⏭</button>
+
+      <div class="scrub-wrap">
+        <div class="station-ticks" id="station-ticks"></div>
+        <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="进度条" />
+      </div>
+
+      <span class="time-label" id="time-label">0:00 / 1:36</span>
+
+      <button class="ctrl-btn pill" id="speed-btn" type="button" title="切换倍速">1×</button>
+      <button class="ctrl-btn pill active" id="loop-btn" type="button" title="自动循环">循环</button>
+
+      <div class="vol-wrap">
+        <button class="ctrl-btn" id="mute-btn" type="button" title="静音 (M)">🔊</button>
+        <input id="vol-slider" type="range" min="0" max="1" step="0.02" value="0.72" aria-label="音量" />
+      </div>
+    </footer>
+
+    <!-- Opening hero start card (unlocks Web Audio API) -->
+    <div class="start-overlay" id="start-overlay">
+      <div class="start-card">
+        <div class="start-eyebrow">Canvas 2D · Web Audio API · 24 Eras</div>
+        <h1 class="start-title">孔雀穿画</h1>
+        <p class="start-desc">
+          一只骑着小轮车的孔雀，踩着 120 BPM 原创配乐，<br />
+          从撒哈拉岩画一路后空翻穿过 24 幅艺术画框，直抵现代代码编辑器。
+        </p>
+        <button class="start-btn" id="start-btn" type="button">出发 ♫</button>
+        <div class="start-meta">建议开启声音 · 空格播放/暂停 · ← / → 切换站点</div>
+      </div>
+    </div>
+
+    <!-- Slide-over 24-station directory drawer -->
+    <aside class="dir-drawer" id="dir-drawer" aria-label="24 站艺术风格目录">
+      <div class="dir-header">
+        <h2>24 站画风目录</h2>
+        <button class="ctrl-btn" id="dir-close" type="button" title="关闭">✕</button>
+      </div>
+      <div class="dir-grid" id="dir-grid"></div>
+    </aside>
+  </div>
+
+  <script src="js/stations.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/frames.js"></script>
+  <script src="js/peacock.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
